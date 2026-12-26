@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaveidéer til barn og ungdom 0–17 år | Ønsketreff</title>
+<meta name="claude:search" content="Gaveidé-velger for barn og ungdom 0–17 år: velg jente eller gutt, alder og budsjett, og få gaveidéer rangert etter norske bestselgerlister. Hver idé forklarer hvorfor den treffer, hva du bør vite, og viser produkter med pris fra norske butikker. Rolig skoggrønn og kraftpapir-farget forside med serif-overskrifter og velgeren som hovedbilde, kort med bilder under.">
+<meta name="description" content="Finn gaven som treffer. Gaveidéer for hver alder fra 0 til 17 år, valgt ut fra trendlister, salgstall og YouTube, med priser fra norske butikker.">
+<link rel="canonical" href="https://onsketreff.no/">
+<meta property="og:title" content="Ønsketreff – gaveidéer som treffer">
+<meta property="og:description" content="Gaveidéer for barn og ungdom 0–17 år, valgt ut fra hva barn faktisk ønsker seg i hver alder. Med kilder, råd og priser fra norske butikker.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://onsketreff.no/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#FBF8F3,#141a17);--card:light-dark(#fff,#1d2521);--ink:light-dark(#1F2A24,#EEE8DC);--mute:light-dark(#5E6B62,#A9B3AB);--forest:light-dark(#1F4D3A,#8CC2A6);--hero:light-dark(#C2413B,#E2756F);--heroink:#fff;--kraft:light-dark(#F3ECE0,#1a221e);--chip:light-dark(#fff,#24302a);--line:light-dark(#E2D6C2,#33403a);--acc:light-dark(#1F4D3A,#8CC2A6);--straw:#E9C46A}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--kraft);color:var(--forest);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:28px;display:flex;align-items:center;gap:10px;color:var(--forest)}
+.logo svg{width:28px;height:34px}
+nav small{color:var(--mute);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;padding:28px 0 44px;align-items:start}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:700;color:var(--forest)}
+h1 em{font-style:normal;color:var(--hero)}
+.hero p{font-size:18px;margin:0 0 18px;max-width:30em;color:var(--ink)}
+.trustline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;font-weight:600}
+.trustline{color:var(--ink)}.trustline span::before{content:"✓ ";color:var(--forest);font-weight:800}
+.picker{background:var(--card);color:var(--ink);border-radius:8px;padding:22px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(31,77,58,.10)}
+.q{margin:0 0 16px}.q:last-child{margin:0}
+.q h2{font-family:Inter,sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.opts.ages button{min-width:52px;padding:8px 10px}
+.opts.small button{font-size:15px;padding:6px 12px;min-height:40px}
+.tip{font-size:14px;background:light-dark(#fbf3dc,#2a2718);border-radius:6px;padding:8px 10px}
+.hit{font-size:13.5px;font-weight:700;color:var(--forest)}
+.edge{opacity:.88}.edgetxt{font-size:14px;color:var(--mute);font-weight:700}
+.src{font-size:13.5px;color:var(--mute)}.yt{font-size:13.5px;color:var(--mute);margin:6px 0 0}.yt a{color:var(--mute)}.src a{color:var(--mute)}
+.nopr{border-top:1px solid var(--line);margin-top:auto;padding-top:10px;font-size:14.5px}.nopr a{color:var(--hero);font-weight:800}
+.opts button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--card)}
+.opts button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts button.soon{opacity:.55;cursor:default;border-style:dashed}
+.count{margin-top:14px;font-weight:800;font-size:17px}
+.count b{color:var(--hero)}.count{font-family:Fraunces,serif;font-weight:600}
+main.wrap{padding-top:44px;padding-bottom:10px}header{padding-bottom:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:26px}
+.bar h2{font-size:30px;color:var(--forest);margin:0 12px 0 0;line-height:1.1}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:thin}
+.cats button{flex:none;font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--forest);color:var(--card);border-color:var(--forest)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,185px),1fr));gap:14px}
+.tile .img{aspect-ratio:5/4}.tile .body{padding:10px 12px 12px;gap:5px}
+.tile .lab{font-size:12px;font-weight:800;color:var(--hero);text-transform:uppercase;letter-spacing:.03em;line-height:1.25}
+.tile h3{font-size:16.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile .meta{font-size:12.5px;gap:2px 8px}
+.tile .why{font-size:13.5px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile .buy{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tile .buy b{font-size:16px}.tile .buy small{display:block;color:var(--mute);font-weight:600;font-size:12px}
+.tile a.go{font-weight:800;font-size:13.5px;text-decoration:none;background:var(--forest);color:var(--card);border-radius:6px;padding:8px 10px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center}
+.tile .tags{display:flex;flex-wrap:wrap;gap:4px}.tile .tags span{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:1px 6px}.tile .tags .pegi{background:var(--forest);color:var(--card);border-color:var(--forest)}
+.tile .ph.game{font-size:20px;line-height:1.15;padding:14px;text-align:center;color:var(--forest);font-weight:700}
+.tile.tipt{background:light-dark(#fbf3dc,#2a2718)}
+.tile .nopr{font-size:13px;padding-top:8px}
+@media(max-width:480px){.grid{gap:10px}.tile .body{padding:8px 9px 10px}.tile h3{font-size:15px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.img{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;position:relative}
+.img img{max-width:88%;max-height:88%;object-fit:contain}
+.img .ph{font-family:Fraunces,serif;font-size:48px;font-weight:700;color:#1F4D3A33}
+.badge{position:absolute;left:10px;top:10px;background:var(--straw);color:#1F2A24;font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:4px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:21px;line-height:1.15;color:var(--forest)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--mute);font-weight:700}
+.meta .pr{color:var(--ink)}
+.card p{margin:0;font-size:15.5px}
+.why{color:var(--ink)}
+.watch{font-size:14.5px;color:var(--mute)}
+.watch b{color:var(--ink)}
+details{border-top:1px solid var(--line);margin-top:auto;padding-top:8px}
+summary{cursor:pointer;font-weight:800;font-size:15px;min-height:36px;display:flex;align-items:center;color:var(--hero)}
+.prods{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.prods li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px}
+.prods .t{width:48px;height:48px;background:#fff;border-radius:8px;display:grid;place-items:center;overflow:hidden}
+.prods .t img{max-width:100%;max-height:100%}
+.prods .n{line-height:1.25}
+.prods .n small{display:block;color:var(--mute);font-weight:600}
+.prods a.go{font-weight:800;text-decoration:none;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:6px 10px;white-space:nowrap}
+.role{font-size:12px;font-weight:800;color:var(--acc)}
+.more{display:block;margin:22px auto 0;font:inherit;font-weight:800;min-height:48px;padding:10px 22px;border-radius:6px;border:1.5px solid var(--forest);background:transparent;color:var(--forest);cursor:pointer}
+.seo{font-size:14px;color:var(--mute);margin-top:36px;padding-top:22px;border-top:1px solid var(--line)}.seo h2{font-size:18px;color:var(--forest);margin:0 0 10px}
+.seo p{margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.seo b{width:78px;color:var(--ink)}
+.seo a{color:var(--forest);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:5px;padding:3px 9px;font-size:13px;font-weight:600}.seo a:hover{border-color:var(--forest)}
+.empty{padding:30px;text-align:center;color:var(--mute);font-weight:700}
+.how{background:var(--kraft);border-top:1px solid var(--line);margin-top:40px;padding:40px 0}
+.how h2{font-size:32px;color:var(--forest);margin:0 0 18px;line-height:1.1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px}
+.steps div b{display:block;font-family:Fraunces,serif;font-size:20px;margin-bottom:4px;color:var(--forest)}
+.steps div p{margin:0;font-size:15.5px}
+footer{padding:26px 0 40px;font-size:14px;color:var(--mute)}
+header{position:relative;overflow:hidden}
+.giftbg{position:absolute;left:max(0px,calc(50% - 640px));bottom:18px;width:min(540px,46vw);height:auto;pointer-events:none;color:var(--forest);opacity:.22;z-index:0}
+header .wrap{position:relative;z-index:1}
+.giftbg .ln{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.giftbg .rb{stroke:var(--hero)}
+.giftbg .sp{fill:var(--straw);stroke:none}
+@media(max-width:860px){.giftbg{left:auto;right:-60px;top:40px;bottom:auto;width:260px;opacity:.10}}
+@media(prefers-reduced-motion:no-preference){
+.giftbg .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s ease forwards}
+.giftbg .lid{animation:lift 5s ease-in-out infinite;animation-delay:var(--d,2s)}
+.giftbg .lid .ln{animation-delay:.4s}
+.giftbg .sp{transform-box:fill-box;transform-origin:center;opacity:0;animation:spark 4s ease-in-out 2.2s infinite}
+.giftbg .sp{animation-delay:var(--d,2s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes lift{0%,70%,100%{transform:translateY(0) rotate(0)}82%{transform:translateY(-8px) rotate(-4deg)}}
+@keyframes spark{0%,55%,100%{opacity:0;transform:scale(.4)}75%{opacity:1;transform:scale(1)}}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:12px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.fb{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:.78rem;color:#5b6b60}.fb small{margin-right:auto}.fb button{border:1px solid #d9d0bf;background:#fff;border-radius:6px;padding:3px 8px;font:inherit;cursor:pointer}.fb button:hover{border-color:var(--forest,#1F4D3A)}
+.sel{display:none}
+.sel select{font:inherit;font-weight:700;font-size:17px;padding:9px 34px 9px 12px;border-radius:6px;border:1.5px solid var(--line);background:var(--chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231F4D3A' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;appearance:none;color:var(--forest);cursor:pointer}
+/* A: compact picker, smaller chips, two questions per row */
+.ui-a .hero{grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:28px;padding:18px 0 30px}.ui-a h1{font-size:clamp(30px,4vw,42px)}.ui-a .hero p{font-size:16px}
+.ui-a .picker{padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}.ui-a .q{margin:0 0 10px}.ui-a .q:nth-child(2),.ui-a .q:nth-child(3),.ui-a .count{grid-column:1/-1}
+.ui-a .opts{gap:6px}.ui-a .opts button{font-size:14px;min-height:36px;padding:5px 11px}.ui-a .opts.ages{display:grid;grid-template-columns:repeat(9,1fr)}.ui-a .opts.ages button{min-width:0;padding:5px 0}.ui-a .opts.ages .soon{display:none}
+/* B: sentence picker ("Gave til en gutt på 9 år ...") */
+.ui-b .hero{grid-template-columns:1fr;gap:14px;padding:14px 0 28px}.ui-b .hero>div:first-child p,.ui-b .hero>div:first-child .trustline{display:none}.ui-b h1{font-size:clamp(28px,3.6vw,40px);margin:0}
+.ui-b .sel{display:block;font-family:Fraunces,serif;font-size:clamp(20px,2.4vw,28px);line-height:2;color:var(--forest);margin:0 0 8px}.ui-b .sel select{font-family:Fraunces,serif;font-size:inherit;margin:0 4px}
+.ui-b .q.qg,.ui-b .q.qa,.ui-b .q.qb{display:none}.ui-b .picker{padding:16px 20px}
+/* C: search bar across the page, like a travel search */
+.ui-c .hero{grid-template-columns:1fr;gap:12px;padding:14px 0 26px}.ui-c .hero>div:first-child p{display:none}.ui-c h1{font-size:clamp(28px,3.6vw,40px);margin:0 0 6px}
+.ui-c .sel{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 14px}.ui-c .sel label{display:flex;flex-direction:column;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);gap:4px}.ui-c .sel select{min-width:170px}
+.ui-c .q.qg,.ui-c .q.qa,.ui-c .q.qb{display:none}.ui-c .picker{padding:14px 18px}.ui-c .sel .count{margin:0 0 8px 8px}
+.uiswitch{position:fixed;right:12px;bottom:12px;z-index:9;background:var(--forest);color:#fff;border-radius:8px;padding:6px;display:flex;gap:4px;font-size:13px}.uiswitch a{color:#fff;padding:4px 9px;border-radius:5px;text-decoration:none}.uiswitch a.on{background:var(--acc,#E9C46A);color:var(--forest)}
+
+input#bud{width:100%;accent-color:var(--forest);margin:6px 0 0}.rlab{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:600}#budv{text-transform:none;letter-spacing:0;color:var(--forest)}
+.ui-a .picker{display:block}.ui-a .q:last-of-type{margin-bottom:6px}
+/* equal cards: every slot has a fixed height so rows line up */
+.res-1 .grid,.res-3 .istrip{grid-auto-rows:1fr}
+.tile .lab{height:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block}
+.tile h3{-webkit-line-clamp:2;height:2.4em}
+.tile .meta,.tile .tags{height:42px;overflow:hidden;flex-wrap:wrap;align-content:flex-start;gap:4px 8px}
+.tile .why{-webkit-line-clamp:2;height:2.8em;margin:0}
+.tile .nopr{margin-top:auto;height:56px;overflow:hidden}
+.tile .fb{height:30px;margin-top:4px}
+.tile .img{aspect-ratio:auto;height:160px;overflow:hidden}.tile .img img{max-height:140px;max-width:90%;width:auto;height:auto}
+#b{display:none!important}
+/* 2: list rows */
+.res-2 .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:10px}
+.res-2 .tile{flex-direction:row;height:150px}.res-2 .tile .img{width:130px;height:auto;flex:none}.res-2 .tile .body{flex:1;min-width:0;overflow:hidden;gap:3px;padding:10px 12px}.res-2 .tile h3{-webkit-line-clamp:1;height:1.25em}.res-2 .tile .why{-webkit-line-clamp:1;height:1.4em}.res-2 .tile .fb{display:none}.res-2 .tile .buy{padding-top:0}
+.res-2 .tile .img .badge{font-size:10px}.res-2 .tile .ph.game{font-size:13px;padding:6px}
+/* 3: rows per idea */
+.res-3 .grid{display:block}.irow{display:grid;grid-template-columns:240px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ihead h3{margin:0 0 6px;font-size:20px;color:var(--forest)}.ihead p{margin:0;font-size:14px;color:var(--mute)}.ihead .fb{margin-top:10px}
+.istrip{display:grid;grid-auto-flow:column;grid-auto-columns:175px;gap:10px;overflow-x:auto;padding-bottom:6px}
+.res-3 .tile .lab,.res-3 .tile .why,.res-3 .tile .fb{display:none}
+@media(max-width:700px){.irow{grid-template-columns:1fr}.res-2 .tile{height:auto;min-height:140px}.res-2 .tile .img{width:96px}}
+
+.hotc{display:none}
+/* proposed card: trend tag in the label line, nothing on the photo, price + shop on one line, full-width button */
+.cn .img .badge{display:none}.cn .hotc{display:inline-block;background:var(--straw);color:#1F2A24;border-radius:3px}
+.cn .tile .lab{color:var(--forest);opacity:.75}.cn .dt{display:none}.cn .tile .buy b{white-space:nowrap;font-size:17px}.tile .meta span{white-space:nowrap;flex:none}.cn .hotc{font-size:11px;padding:1px 6px;text-transform:none;font-weight:700}
+.cn .tile .why{-webkit-line-clamp:2}
+.cn .tile .buy{flex-direction:column;align-items:stretch;gap:6px}
+.cn .tile .buy>span{display:flex;align-items:baseline;justify-content:space-between;gap:6px}.cn .tile .buy small{font-size:11.5px;text-align:right}
+.cn .tile a.go{justify-content:center;width:100%;box-sizing:border-box}
+.cn .tile .img{height:170px;border-bottom:1px solid var(--line)}
+.cardsw{position:fixed;right:12px;bottom:12px;z-index:9;background:var(--forest);color:#fff;border-radius:8px;padding:6px;display:flex;gap:4px;font-size:13px}.cardsw a{color:#fff;padding:4px 9px;border-radius:5px;text-decoration:none}.cardsw a.on{background:var(--straw);color:#1F2A24}
+
+@media(max-width:860px){
+ .ui-a .hero{grid-template-columns:minmax(0,1fr);gap:14px;padding:8px 0 22px}
+ .ui-a .hero>div:first-child p,.ui-a .hero>div:first-child .trustline{display:none}
+ .ui-a h1{font-size:30px;margin:0}
+ .ui-a .picker{padding:14px}
+ .ui-a .opts.ages{grid-template-columns:repeat(6,1fr)}
+ .ui-a #t{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ui-a #t button{flex:none}
+ .ui-a #g button{flex:1}
+ .seego{display:block;width:100%;margin-top:10px;font:inherit;font-weight:800;font-size:16px;min-height:46px;border:0;border-radius:6px;background:var(--forest);color:#fff}
+ .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cats button{flex:none}
+ .tile .why{font-size:12.5px}
+}
+.seego{display:none}
+.ci{font:inherit;font-size:inherit;font-weight:700;color:inherit;background:none;border:0;padding:0;cursor:help;white-space:nowrap;flex:none;text-decoration:underline dotted 1px;text-underline-offset:3px}
+.cn .ci.hotc{background:var(--kraft);color:var(--ink);border:1px solid var(--line);text-decoration:none;border-radius:3px;font-size:11px;padding:0 6px}.cn .ci.hotc.big{background:#fff;border-color:var(--ink)}
+.tile .ci.pegi{text-decoration:none;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:3px;padding:0 6px;background:var(--kraft);color:var(--ink)}.tile .tags{font-size:12.5px}
+#pop{position:absolute;z-index:20;max-width:260px;background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.giftbg{bottom:auto;top:243px}
+header{background:var(--hdr);color:#fff;border-bottom:0;--kraft:var(--hdr)}
+header .logo,header h1{color:#fff}header h1 em{color:var(--hdracc)}header nav small{color:#E3EFE7}
+header .hero>div:first-child p,header .trustline{color:#EAF3EE}header .trustline span::before{color:var(--hdracc)}
+header .giftbg{color:#fff;opacity:.16}
+.picker{--kraft:#F3ECE0}
+@media(max-width:860px){.giftbg{top:40px}}
+@media(min-width:861px){.ui-a #t{height:120px;align-content:flex-start;overflow:hidden}}@media(min-width:861px) and (max-width:1099px){.ui-a #t{height:162px}}
+:root{--hdr:#2C6148;--hdracc:#FFD27A}
+.pal-2{--hdr:#1F4E6B;--hdracc:#F6C28B;--forest:#1F4E6B;--acc:#1F4E6B;--bg:#F6F8FA;--kraft:#EAF0F4;--line:#D6E0E8}
+.pal-3{--hdr:#5A2D4C;--hdracc:#F4C95D;--forest:#5A2D4C;--acc:#5A2D4C;--bg:#FBF7F5;--kraft:#F3E9EC;--line:#E6D5DB}
+.pal-4{--hdr:#E4EEE6;--hdracc:#C2413B;--forest:#24523D;--acc:#24523D;--bg:#FFFFFF;--kraft:#F2F6F3;--line:#DCE6DF}
+.pal-4 header{color:var(--forest)}.pal-4 header .logo,.pal-4 header h1{color:var(--forest)}.pal-4 header nav small,.pal-4 header .hero>div:first-child p,.pal-4 header .trustline{color:#3E5248}.pal-4 header .giftbg{color:var(--forest);opacity:.14}
+.pal-2 .picker,.pal-3 .picker,.pal-4 .picker{--kraft:#F3ECE0}
+</style>
+<script>window.goatcounter={path:function(p){return location.host+p}};addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');if(a&&a.host!==location.host&&window.goatcounter.count)window.goatcounter.count({path:'ut:'+location.host+'/'+a.host.replace(/^www\./,''),title:location.pathname,event:true})},true)</script><script data-goatcounter="https://differentsitesrock.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta property="og:site_name" content="Ønsketreff"><meta property="og:image" content="https://onsketreff.no/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Ønsketreff", "url": "https://onsketreff.no/", "description": "Finn gaven som treffer. Gaveidéer for hver alder fra 0 til 17 år, valgt ut fra trendlister, salgstall og YouTube, med priser fra norske butikker.", "inLanguage": "nb"}</script>
+</head>
+<body>
+<header>
+<svg class="giftbg" id="scene" viewBox="0 0 520 340" aria-hidden="true"></svg>
+ <div class="wrap">
+  <nav><div class="logo"><svg viewBox="0 0 70 84" aria-hidden="true"><path d="M14 4H56L66 16V80H4V16Z" fill="currentColor"/><circle cx="35" cy="18" r="5" fill="var(--kraft)"/><path d="M21 50L31 60L50 39" fill="none" stroke="#E9C46A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>Ønsketreff</div><small>Barn og ungdom 0–17 år</small></nav>
+  <div class="hero">
+   <div>
+    <h1>Gaven som <em>treffer</em>.</h1>
+    <p>Velg hvem gaven er til. Vi har analysert hva barn og ungdom faktisk ønsker seg i hver alder, fra norske butikker og internasjonale trendlister, og forklarer hvorfor hver idé treffer.</p>
+    <div class="trustline"><span>Egen analyse for hver alder</span><span>Ingen smådeler under 3 år</span><span>Billigste butikk vises først</span></div>
+   </div>
+   <div class="picker" aria-label="Gavevelger">
+    <div class="sel" id="sel"></div>
+    <div class="q qg"><h2>Gaven er til</h2><div class="opts" id="g"></div></div>
+    <div class="q qa"><h2>Alder</h2><div class="opts ages" id="a"></div></div>
+    <div class="q"><h2>Hva er de opptatt av? <span style="text-transform:none;letter-spacing:0;font-weight:500">(velg flere)</span></h2><div class="opts small" id="t"></div></div>
+    <div class="q qb"><h2>Budsjett <output id="budv"></output></h2><div class="opts" id="b" hidden></div><input type="range" id="bud" min="100" max="2100" step="50" aria-label="Maks pris"><div class="rlab"><span>100 kr</span><span>1 000 kr</span><span>Ingen grense</span></div></div>
+    <div class="q" hidden><h2>Anledning og hvem du er <span style="text-transform:none;letter-spacing:0;font-weight:500">(valgfritt)</span></h2><div class="opts small" id="o"></div><div class="opts small" id="r" style="margin-top:6px"></div></div>
+    <div class="count" id="count">Laster idéer …</div>
+    <button type="button" class="seego" id="seego">Se idéene</button>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="bar"><h2 id="rtitle">Gaveidéer</h2></div>
+ <div class="cats" id="cats" aria-label="Kategorier"></div>
+ <div class="grid" id="grid"></div>
+ <button class="more" id="more" hidden>Vis flere idéer</button>
+</main>
+<section class="how">
+ <div class="wrap">
+  <h2>Slik velger vi idéene</h2>
+  <div class="steps">
+   <div><b>Hva de faktisk ønsker seg</b><p>Hver idé har en egen aldersgruppe for jenter og gutter, bygget på trendlister og salgstall fra Norge og utlandet (Circana, Toy Insider, Which?, Piper Sandler m.fl.). Butikkenes bestselgerlister teller bare litt.</p></div>
+   <div><b>Riktig alder</b><p>Hver idé har et aldersspenn, og vi sjekker butikkens egen aldersmerking. Leker med smådeler vises aldri for barn under 3 år.</p></div>
+   <div><b>Ærlige råd</b><p>Hver idé forteller hvorfor den treffer, og hva du bør vite før du kjøper: plass, batterier, støy eller trend som kan gå over.</p></div>
+   <div><b>Pris du kan stole på</b><p>Vi viser billigste butikk først, også når vi tjener mindre på det. Vi samler prishistorikk, og merker gode tilbud når vi har nok data.</p></div>
+  </div>
+ </div>
+</section>
+<nav class="wrap seo" aria-label="Gaveidéer etter alder"><h2>Gaveidéer etter alder</h2><p><b>Til jente</b><a href="/gave-til-jente-0-ar/">0 år</a><a href="/gave-til-jente-1-ar/">1 år</a><a href="/gave-til-jente-2-ar/">2 år</a><a href="/gave-til-jente-3-ar/">3 år</a><a href="/gave-til-jente-4-ar/">4 år</a><a href="/gave-til-jente-5-ar/">5 år</a><a href="/gave-til-jente-6-ar/">6 år</a><a href="/gave-til-jente-7-ar/">7 år</a><a href="/gave-til-jente-8-ar/">8 år</a><a href="/gave-til-jente-9-ar/">9 år</a><a href="/gave-til-jente-10-ar/">10 år</a><a href="/gave-til-jente-11-ar/">11 år</a><a href="/gave-til-jente-12-ar/">12 år</a><a href="/gave-til-jente-13-ar/">13 år</a><a href="/gave-til-jente-14-ar/">14 år</a><a href="/gave-til-jente-15-ar/">15 år</a><a href="/gave-til-jente-16-ar/">16 år</a><a href="/gave-til-jente-17-ar/">17 år</a></p><p><b>Til gutt</b><a href="/gave-til-gutt-0-ar/">0 år</a><a href="/gave-til-gutt-1-ar/">1 år</a><a href="/gave-til-gutt-2-ar/">2 år</a><a href="/gave-til-gutt-3-ar/">3 år</a><a href="/gave-til-gutt-4-ar/">4 år</a><a href="/gave-til-gutt-5-ar/">5 år</a><a href="/gave-til-gutt-6-ar/">6 år</a><a href="/gave-til-gutt-7-ar/">7 år</a><a href="/gave-til-gutt-8-ar/">8 år</a><a href="/gave-til-gutt-9-ar/">9 år</a><a href="/gave-til-gutt-10-ar/">10 år</a><a href="/gave-til-gutt-11-ar/">11 år</a><a href="/gave-til-gutt-12-ar/">12 år</a><a href="/gave-til-gutt-13-ar/">13 år</a><a href="/gave-til-gutt-14-ar/">14 år</a><a href="/gave-til-gutt-15-ar/">15 år</a><a href="/gave-til-gutt-16-ar/">16 år</a><a href="/gave-til-gutt-17-ar/">17 år</a></p></nav>
+<footer class="wrap" id="foot"></footer>
+<script src="app.js"></script>
+<div id="pop" role="tooltip" hidden></div>
+</body>
+</html>
