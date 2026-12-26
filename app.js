@@ -7,7 +7,7 @@ const B=[['0-200','Under 200 kr',0,200],['200-500','200–500 kr',200,500],['500
 const AGES=[...Array(18).keys()];
 const O=[['jul','Jul'],['bursdag','Bursdag'],['annet','Bare fordi']];
 const RL=[['forelder','Forelder'],['besteforelder','Besteforelder'],['tante','Tante eller onkel'],['venn','Klassekamerat eller venn']];
-const S={g:'any',a:5,b:'all',c:'',t:[],n:36,o:'',r:'',max:2100};
+const S={w:'',g:'any',a:5,b:'all',c:'',t:[],n:36,o:'',r:'',max:2100};
 // relation: a classmate's party gift stays cheap and simple; grandparents often give experiences, books or a bigger gift
 function relW(i,prods){const r=S.r,mp=Math.min(...prods.flatMap(p=>p.offers.map(o=>o.price)),1e9);
   if(r=='venn'){if(['opplevelse','gavekort','klær'].includes(i.kind))return .4;return mp<=300?1.25:mp<=400?1:.3}
@@ -80,15 +80,20 @@ function render(){
   $('t').innerHTML=[['','Vet ikke']].concat(ints.map(t=>[t,D.ints[t]])).map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v?S.t.includes(v):!S.t.length}">${esc(l)}</button>`).join('');
   $('cats').innerHTML=[['','Alle kategorier']].concat(cats.map(c=>[c.slug,c.label])).map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${S.c===v}">${esc(l)}</button>`).join('');
   const who=S.g=='jente'?'jente':S.g=='gutt'?'gutt':S.a>=13?'ungdom':'barn';
-  $('rtitle').textContent=`${S.o=='jul'?'Julegaver':S.o=='bursdag'?'Bursdagsgaver':'Gaveidéer'} til ${who} ${S.a} år`+(S.r=='venn'?' fra en venn':S.r=='besteforelder'?' fra besteforeldre':'')+(S.t.length?` som liker ${S.t.map(t=>D.ints[t]).join(', ').replace(/, ([^,]*)$/,' og $1')}`:'');
+  $('rtitle').textContent=`${S.o=='jul'?'Julegaver':S.o=='bursdag'?'Bursdagsgaver':'Gaveidéer'} til ${who} ${S.a} år`+(S.r=='venn'?' fra en venn':S.r=='besteforelder'?' fra besteforeldre':'')+(S.w?` · «${S.w}»`:'')+(S.t.length?` som liker ${S.t.map(t=>D.ints[t]).join(', ').replace(/, ([^,]*)$/,' og $1')}`:'');
   $('count').innerHTML=`<b>${rows.filter(r=>r.f==1).length}</b> idéer treffer midt i blinken${rows.some(r=>r.f<1)?`, ${rows.filter(r=>r.f<1).length} til er verdt å se på`:''}`;
-  $('grid').innerHTML=T.length?(RES=='3'?rows3(T.slice(0,S.n)):T.slice(0,S.n).map(x=>x.h).join('')):'<div class="empty">Ingen idéer her. Prøv et annet budsjett, interesse eller kategori.</div>';
+  const wt=S.w?`<article class="card tile wsrch"><div class="body"><p class="lab">Ønskeord</p><h3>Søk etter «${esc(S.w)}» i butikkene</h3><p class="why">${T.length?'Vi fant idéer med ordet under. Butikkene kan ha mer:':'Vi har ingen idéer med dette ordet ennå. Butikkene kan ha det:'}</p><div class="wl">${WSHOPS.map(([n,u])=>`<a class="go" href="${esc(u+encodeURIComponent(S.w))}" rel="nofollow noopener" target="_blank">${esc(n)}</a>`).join('')}</div></div></article>`:'';
+  $('grid').innerHTML=wt+(T.length?(RES=='3'?rows3(T.slice(0,S.n)):T.slice(0,S.n).map(x=>x.h).join('')):(S.w?'':'<div class="empty">Ingen idéer her. Prøv et annet budsjett, interesse eller kategori.</div>'));
   $('more').hidden=T.length<=S.n;
 }
 // The shop's own age label wins: under 3 nothing marked 3+ (small parts), otherwise at most one year above the child
 const minAge=s=>{const m=/(\d+)\s*(år|mnd|måned)/i.exec(s||'');return m?(/mnd|måned/i.test(m[2])?+m[1]/12:+m[1]):null};
 const TODDLER=/\b(bluey|frozen|paw patrol|peppa|gurli gris|disney cars|lynet mcqueen|gabby|spidey|cocomelon|babblarna|bing|pippi|thomas|duplo|minnie|mickey|my little pony|barbapapa|fireman sam|brannmann sam)\b/i;
-const prodAgeOK=(p,a)=>{if(a>=10&&TODDLER.test(p.name))return false;const m=minAge(p.age);return m==null||(m<=a+1&&(a>=3||m<3))};
+const prodAgeOK=(p,a)=>{if(a>=10&&TODDLER.test(p.name))return false;if(p.amax!=null&&a>p.amax)return false;const m=minAge(p.age);return m==null||(m<=a+1&&(a>=3||m<3))};
+// wish word ("Liverpool"): matched in idea texts and product names, accents and case ignored
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+const wIdeaOf=i=>{const w=norm(S.w);return !w||norm([i.title,i.summary,i.why,...i.ints.map(t=>(D.ints||{})[t]||t),...(i.subs||[]).map(x=>x.t)].join(' ')).includes(w)};
+const WSHOPS=[['Jollyroom','https://www.jollyroom.no/search?text='],['Lekekassen','https://lekekassen.no/catalogsearch/result/?q='],['Sprell','https://www.sprell.no/search?q='],['Elkjøp','https://www.elkjop.no/search?q='],['XXL','https://www.xxl.no/search?query=']];
 // Categories that only make sense for some ages (years, inclusive)
 const CAT_AGE={baby:[0,2]};
 // The whole result for the current choices S, without touching the page (also used by tools/picker_guard.js)
@@ -104,7 +109,8 @@ function compute(){
   S.t=S.t.filter(t=>ints.includes(t));
   const catOK=c=>!CAT_AGE[c]||(S.a>=CAT_AGE[c][0]&&S.a<=CAT_AGE[c][1]);
   if(S.c&&!catOK(S.c))S.c='';
-  const all=L.filter(x=>!S.t.length||S.t.some(t=>x.i.ints.includes(t))).map(({i,f})=>{
+  const w=norm(S.w),wIdea=i=>!w||norm([i.title,i.summary,i.why,...i.ints.map(t=>D.ints[t]||t),...(i.subs||[]).map(x=>x.t)].join(' ')).includes(w);
+  const all=L.filter(x=>(!S.t.length||S.t.some(t=>x.i.ints.includes(t)))&&(!w||wIdea(x.i)||x.i.products.some(p=>norm(p.name).includes(w)))).map(({i,f})=>{
     const hit=S.t.filter(t=>i.ints.includes(t));
     const prods=i.products.filter(p=>prodAgeOK(p,S.a)&&p.offers.some(o=>o.price>=lo&&o.price<=hi));
     if(hi<1e9&&!prods.length&&i.products.length)return null;
@@ -141,16 +147,16 @@ function tiles(rows,lo,hi){const out=[];
   rows.forEach(r=>{const i=r.i,hot=tr(i)>=5?'Stor trend':tr(i)>=4?'Populært nå':'';
     const lab=`<p class="lab">${esc(i.title)}${S.t.length>1&&r.hit.length?' · '+r.hit.map(t=>esc(D.ints[t])).join(' + '):''}</p>`;
     const edge=r.f<1?' edge':'',yt=ytOf(i),ytn=yt.n+yt.c.length;
-    const push=(k,h,p,o)=>out.push({s:r.score*Math.pow(0.82,k),h,i,k,f:r.f,p,o});
+    const push=(k,h,p,o)=>out.push({s:r.score*Math.pow(0.82,k)*(S.w&&p&&norm(p.name).includes(norm(S.w))?100:1),h,i,k,f:r.f,p,o});
     if(i.subs&&i.subs.length){
       const sb=subsFor(i).filter(x=>(!x.o||x.o.price>=lo&&x.o.price<=hi)&&!seenP.has(x.t)).slice(0,8);sb.forEach(x=>seenP.add(x.t));sb.forEach((x,k)=>{const o=x.o;push(k,`<article class="card tile${edge}"><div class="img">${o&&o.img?`<img src="${esc(o.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph game">${esc(x.t)}</span>`}${k==0&&hot?`<span class="badge">${hot}</span>`:''}</div>
       <div class="body">${lab}<h3>${esc(x.t)}</h3><div class="tags">${x.pegi?chip('PEGI '+x.pegi,'Aldersgrense fra PEGI, den europeiske aldersmerkingen for spill: passer fra '+x.pegi+' år.','pegi'):''}</div><p class="why">${esc(x.why)}</p>
       <div class="buy">${o?`<span><b>${kr(o.price)}</b><small>${esc(o.shop)}<i class=\"dt\"> · sjekket ${esc(o.date.split('-').reverse().slice(0,2).join('.'))}</i></small></span><a class="go" href="${esc(o.url)}" rel="nofollow sponsored noopener" target="_blank">Til butikk</a>`:`<span></span><a class="go" href="${esc(x.q)}" rel="nofollow noopener" target="_blank">Finn pris</a>`}</div></div></article>`,{name:x.t,sub:x},o)});
       if(i.slug=='switch-spill')push(8,`<article class="card tile tipt"><div class="body"><p class="lab">Switch-spill</p><h3>Usikker på spillet?</h3><p class="why" style="-webkit-line-clamp:8">Switch 2-spill virker ikke på den gamle Switch. Vet du ikke hva de har, eller om de har spillet fra før, er et gavekort til Nintendo eShop et trygt valg.</p></div></article>`);
       return}
-    const ps0=i.products.filter(p=>prodAgeOK(p,S.a)&&p.offers.some(o=>o.price>=lo&&o.price<=hi)),ps=ps0.filter(p=>!seenP.has(p.name)).slice(0,8);ps.forEach(p=>seenP.add(p.name));if(ps0.length&&!ps.length)return;
+    const wOnlyP=!!norm(S.w)&&(!wIdeaOf(i)||i.products.some(p=>norm(p.name).includes(norm(S.w))));const ps0=i.products.filter(p=>(!wOnlyP||norm(p.name).includes(norm(S.w)))&&prodAgeOK(p,S.a)&&p.offers.some(o=>o.price>=lo&&o.price<=hi)),ps=ps0.filter(p=>!seenP.has(p.name)).slice(0,8);ps.forEach(p=>seenP.add(p.name));if(ps0.length&&!ps.length)return;if(wOnlyP&&!ps.length)return;
     if(!ps.length){push(0,`<article class="card tile${edge}"><div class="img"><span class="ph">${esc(i.title[0])}</span>${hot?`<span class="badge">${hot}</span>`:''}</div>
-      <div class="body"><p class="lab">Idé</p><h3>${esc(i.title)}</h3><div class="meta"></div><p class="why">${esc(i.why)}</p><div class="nopr">Ingen pris hos oss ennå. Søk hos ${i.search.map(([n,u])=>`<a href="${esc(u)}" rel="nofollow noopener" target="_blank">${esc(n)}</a>`).join(', ')}.</div>${fbk(i)}</div></article>`);return}
+      <div class="body"><p class="lab">Idé</p><h3>${esc(i.title)}</h3><div class="meta"></div><p class="why">${esc(i.why)}</p><div class="nopr">Ingen pris hos oss ennå.${i.search.length>1?' Også: '+i.search.slice(1,3).map(([n,u])=>`<a href="${esc(u)}" rel="nofollow noopener" target="_blank">${esc(n)}</a>`).join(', '):''}</div><div class="buy"><span></span><a class="go" href="${esc(i.search[0][1])}" rel="nofollow noopener" target="_blank">Søk hos ${esc(i.search[0][0])}</a></div>${fbk(i)}</div></article>`);return}
     ps.forEach((p,k)=>{const o=p.offers.filter(o=>o.price>=lo&&o.price<=hi).sort((x,y)=>x.price-y.price)[0]||p.offers[0];const im=p.offers.find(x=>x.img)?.img;
       push(k,`<article class="card tile${edge}"><div class="img">${im?`<img src="${esc(im)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="ph">${esc(i.title[0])}</span>`}${k==0&&hot?`<span class="badge">${hot}</span>`:''}</div>
       <div class="body">${lab}<h3>${esc(p.name)}</h3><div class="meta">${k==0&&hot?chip(hot,WHY[hot],'hotc'+(hot=='Stor trend'?' big':'')):''}${p.age?chip(shortAge(p.age),'Produsentens anbefalte alder: '+p.age.replace(/^Anbefalt alder:\s*/i,'')+'.'):''}${p.rank&&ROLE[p.role]&&p.role!='alternativ'?chip(ROLE[p.role],WHY[ROLE[p.role]]):''}${k==0&&ytn?chip('▶ '+ytn+' på YouTube','Nevnt i '+ytn+' gavevideoer og barne- og ungdomskanaler på YouTube det siste året.'):''}</div>
@@ -170,11 +176,12 @@ document.addEventListener('click',e=>{
     try{window.goatcounter&&window.goatcounter.count({path:'ev:'+location.host+'/fb/'+f.dataset.f+'/'+sl+'/'+(S.g=='any'?'barn':S.g)+'-'+S.a,title:f.dataset.f,event:true})}catch(_){}
     box.innerHTML='<small>Takk for svaret!</small>'}
 });
-document.addEventListener('input',e=>{if(e.target.id=='bud'){S.max=+e.target.value;S.n=36;render()}});
+let wT=0;document.addEventListener('input',e=>{if(e.target.id=='bud'){S.max=+e.target.value;S.n=36;render()}
+  if(e.target.id=='w'){clearTimeout(wT);wT=setTimeout(()=>{S.w=e.target.value.trim();S.n=36;render()},250)}});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;S[k]=k=='a'?+e.target.value:e.target.value;S.c='';S.n=36;render()});
 addEventListener('hashchange',()=>{load();render()});
 load();render();
-globalThis.__GUARD__?.register('gave',{S,setD:d=>{D=d},compute,fitOf,CAT_AGE,pegiMax,prodAgeOK});
+globalThis.__GUARD__?.register('gave',{S,setD:d=>{D=d},compute,fitOf,CAT_AGE,pegiMax,prodAgeOK,norm});
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;
   $('foot').innerHTML=`Data oppdatert ${esc(d.generated.split('-').reverse().join('.'))}. Priser og bestselgerlister fra ${esc(d.shops.join(', '))}. Lenker til butikker kan gi oss provisjon; det påvirker aldri rekkefølgen. Idéer og tekster er skrevet med hjelp av KI, med kilder på hver idé. Vi viser også idéer vi ikke tjener noe på.`;
   render()}).catch(()=>{$('count').textContent='Kunne ikke laste idéene.'});

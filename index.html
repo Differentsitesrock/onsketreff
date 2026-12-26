@@ -203,6 +203,9 @@ header .giftbg{color:#fff;opacity:.16}
 .pal-4{--hdr:#E4EEE6;--hdracc:#C2413B;--forest:#24523D;--acc:#24523D;--bg:#FFFFFF;--kraft:#F2F6F3;--line:#DCE6DF}
 .pal-4 header{color:var(--forest)}.pal-4 header .logo,.pal-4 header h1{color:var(--forest)}.pal-4 header nav small,.pal-4 header .hero>div:first-child p,.pal-4 header .trustline{color:#3E5248}.pal-4 header .giftbg{color:var(--forest);opacity:.14}
 .pal-2 .picker,.pal-3 .picker,.pal-4 .picker{--kraft:#F3ECE0}
+#more[hidden]{display:none!important}#w{width:100%;font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#w:focus{outline:2px solid var(--forest);outline-offset:1px}
+.ui-a .q.qw{grid-column:1/-1}
+.wsrch{background:var(--kraft);grid-column:span 2}.wsrch h3,.wsrch .why{-webkit-line-clamp:unset!important;height:auto!important;display:block}@media(max-width:640px){.wsrch{grid-column:1/-1}}.wsrch .wl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:auto}.wsrch .wl .go{font-size:13px;padding:9px 6px;text-align:center}
 </style>
 <script>window.goatcounter={path:function(p){return location.host+p}};addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="http"]');if(a&&a.host!==location.host&&window.goatcounter.count)window.goatcounter.count({path:'ut:'+location.host+'/'+a.host.replace(/^www\./,''),title:location.pathname,event:true})},true)</script><script data-goatcounter="https://differentsitesrock.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta property="og:site_name" content="Ønsketreff"><meta property="og:image" content="https://onsketreff.no/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Ønsketreff", "url": "https://onsketreff.no/", "description": "Finn gaven som treffer. Gaveidéer for hver alder fra 0 til 17 år, valgt ut fra trendlister, salgstall og YouTube, med priser fra norske butikker.", "inLanguage": "nb"}</script>
@@ -223,6 +226,7 @@ header .giftbg{color:#fff;opacity:.16}
     <div class="q qg"><h2>Gaven er til</h2><div class="opts" id="g"></div></div>
     <div class="q qa"><h2>Alder</h2><div class="opts ages" id="a"></div></div>
     <div class="q"><h2>Hva er de opptatt av? <span style="text-transform:none;letter-spacing:0;font-weight:500">(velg flere)</span></h2><div class="opts small" id="t"></div></div>
+    <div class="q qw"><h2>Ønskeord <span style="text-transform:none;letter-spacing:0;font-weight:500">(valgfritt)</span></h2><input type="search" id="w" placeholder="F.eks. Liverpool, enhjørning, Minecraft" autocomplete="off" aria-label="Ønskeord"></div>
     <div class="q qb"><h2>Budsjett <output id="budv"></output></h2><div class="opts" id="b" hidden></div><input type="range" id="bud" min="100" max="2100" step="50" aria-label="Maks pris"><div class="rlab"><span>100 kr</span><span>1 000 kr</span><span>Ingen grense</span></div></div>
     <div class="q" hidden><h2>Anledning og hvem du er <span style="text-transform:none;letter-spacing:0;font-weight:500">(valgfritt)</span></h2><div class="opts small" id="o"></div><div class="opts small" id="r" style="margin-top:6px"></div></div>
     <div class="count" id="count">Laster idéer …</div>
